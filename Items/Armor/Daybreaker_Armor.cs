@@ -285,7 +285,7 @@ namespace EpikV2.Items.Armor {
 		public override bool GetDefaultVisibility(PlayerDrawSet drawInfo) {
 			return drawInfo.drawPlayer.legs == Daybreaker_Hoofguards.LegsID;
 		}
-		public override Position GetDefaultPosition() => new Between(PlayerDrawLayers.Skin, PlayerDrawLayers.Leggings);
+		public override Position GetDefaultPosition() => new BeforeParent(PlayerDrawLayers.Leggings);
 		protected override void Draw(ref PlayerDrawSet drawInfo) {
 			int pantsSkin = drawInfo.skinVar is 8 or 4 ? 4 : 6;
 			if (drawInfo.isSitting) {

@@ -12,7 +12,7 @@ namespace EpikV2.Layers {
 		public override bool GetDefaultVisibility(PlayerDrawSet drawInfo) {
 			return drawInfo.drawPlayer.body > -1 && Sets.BodyDrawsClothes[drawInfo.drawPlayer.body];
 		}
-		public override Position GetDefaultPosition() => new Between(PlayerDrawLayers.ArmorLongCoat, PlayerDrawLayers.Torso);
+		public override Position GetDefaultPosition() => new BeforeParent(PlayerDrawLayers.Torso);
 		protected override void Draw(ref PlayerDrawSet drawInfo) {
 			int body = drawInfo.drawPlayer.body;
 			drawInfo.hidesTopSkin = ArmorIDs.Body.Sets.HidesTopSkin[body];
@@ -27,7 +27,7 @@ namespace EpikV2.Layers {
 		public override bool GetDefaultVisibility(PlayerDrawSet drawInfo) {
 			return drawInfo.drawPlayer.legs > -1 && Sets.LegsDrawsClothes[drawInfo.drawPlayer.legs];
 		}
-		public override Position GetDefaultPosition() => new Between(PlayerDrawLayers.Skin, PlayerDrawLayers.Leggings);
+		public override Position GetDefaultPosition() => new BeforeParent(PlayerDrawLayers.Leggings);
 		protected override void Draw(ref PlayerDrawSet drawInfo) {
 			int legs = drawInfo.drawPlayer.legs;
 			drawInfo.hidesBottomSkin = ArmorIDs.Legs.Sets.HidesBottomSkin[legs];
